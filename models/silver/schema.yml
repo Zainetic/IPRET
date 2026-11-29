@@ -23,8 +23,9 @@ models:
         tests:
           - not_null
           - relationships:
-              to: ref('dim_country')
-              field: id_dim_country
+              arguments:
+                to: ref('dim_country')
+                field: id_dim_country
 
   - name: dim_department
     description: "French departments sub-dimension."
@@ -39,8 +40,9 @@ models:
         tests:
           - not_null
           - relationships:
-              to: ref('dim_region')
-              field: id_dim_region
+              arguments:
+                to: ref('dim_region')
+                field: id_dim_region
 
   - name: dim_postal_code
     description: "Deduplicated French postal codes sub-dimension."
@@ -60,8 +62,9 @@ models:
         tests:
           - not_null
           - relationships:
-              to: ref('dim_department')
-              field: id_dim_department
+              arguments:
+                to: ref('dim_department')
+                field: id_dim_department
 
   - name: dim_calendar
     description: "Calendar dimension generated from 2015-01-01 to 2026-12-31."
@@ -90,28 +93,32 @@ models:
         tests:
           - not_null
           - accepted_values:
-              values: [0, 1]
+              arguments:
+                values: [0, 1]
       - name: id_dim_postal_code
         description: "Foreign key to dim_postal_code."
         tests:
           - not_null
           - relationships:
-              to: ref('dim_postal_code')
-              field: id_dim_postal_code
+              arguments:
+                to: ref('dim_postal_code')
+                field: id_dim_postal_code
       - name: id_dim_type_emprunteur
         description: "Foreign key to dim_type_emprunteur."
         tests:
           - not_null
           - relationships:
-              to: ref('dim_type_emprunteur')
-              field: id_dim_type_emprunteur
+              arguments:
+                to: ref('dim_type_emprunteur')
+                field: id_dim_type_emprunteur
       - name: id_dim_statut_emprunteur
         description: "Foreign key to dim_statut_emprunteur."
         tests:
           - not_null
           - relationships:
-              to: ref('dim_statut_emprunteur')
-              field: id_dim_statut_emprunteur
+              arguments:
+                to: ref('dim_statut_emprunteur')
+                field: id_dim_statut_emprunteur
 
   - name: dim_pret
     description: "SCD Type 2 historized loan dimension built from snap_pret."
@@ -126,28 +133,32 @@ models:
         tests:
           - not_null
           - accepted_values:
-              values: [0, 1]
+              arguments:
+                values: [0, 1]
       - name: id_dim_type_pret
         description: "Foreign key to dim_type_pret."
         tests:
           - not_null
           - relationships:
-              to: ref('dim_type_pret')
-              field: id_dim_type_pret
+              arguments:
+                to: ref('dim_type_pret')
+                field: id_dim_type_pret
       - name: id_dim_statut_pret
         description: "Foreign key to dim_statut_pret."
         tests:
           - not_null
           - relationships:
-              to: ref('dim_statut_pret')
-              field: id_dim_statut_pret
+              arguments:
+                to: ref('dim_statut_pret')
+                field: id_dim_statut_pret
       - name: id_dim_periodicite_remboursement
         description: "Foreign key to dim_periodicite_remboursement."
         tests:
           - not_null
           - relationships:
-              to: ref('dim_periodicite_remboursement')
-              field: id_dim_periodicite_remboursement
+              arguments:
+                to: ref('dim_periodicite_remboursement')
+                field: id_dim_periodicite_remboursement
 
   - name: fact_pret
     description: "Silver loan origination fact table linked to calendar, borrower, and loan dimensions."
@@ -162,22 +173,25 @@ models:
         tests:
           - not_null
           - relationships:
-              to: ref('dim_calendar')
-              field: id_dim_calendar
+              arguments:
+                to: ref('dim_calendar')
+                field: id_dim_calendar
       - name: id_dim_emprunteur
         description: "Foreign key to dim_emprunteur."
         tests:
           - not_null
           - relationships:
-              to: ref('dim_emprunteur')
-              field: id_dim_emprunteur
+              arguments:
+                to: ref('dim_emprunteur')
+                field: id_dim_emprunteur
       - name: id_dim_pret
         description: "Foreign key to dim_pret."
         tests:
           - not_null
           - relationships:
-              to: ref('dim_pret')
-              field: id_dim_pret
+              arguments:
+                to: ref('dim_pret')
+                field: id_dim_pret
       - name: mt_pret
         description: "Principal loan amount in EUR."
         tests:
@@ -196,26 +210,30 @@ models:
         tests:
           - not_null
           - relationships:
-              to: ref('dim_calendar')
-              field: id_dim_calendar
+              arguments:
+                to: ref('dim_calendar')
+                field: id_dim_calendar
       - name: id_dim_emprunteur
         description: "Foreign key to dim_emprunteur."
         tests:
           - not_null
           - relationships:
-              to: ref('dim_emprunteur')
-              field: id_dim_emprunteur
+              arguments:
+                to: ref('dim_emprunteur')
+                field: id_dim_emprunteur
       - name: id_dim_pret
         description: "Foreign key to dim_pret."
         tests:
           - not_null
           - relationships:
-              to: ref('dim_pret')
-              field: id_dim_pret
+              arguments:
+                to: ref('dim_pret')
+                field: id_dim_pret
       - name: id_dim_mode_remboursement
         description: "Foreign key to dim_mode_remboursement."
         tests:
           - not_null
           - relationships:
-              to: ref('dim_mode_remboursement')
-              field: id_dim_mode_remboursement
+              arguments:
+                to: ref('dim_mode_remboursement')
+                field: id_dim_mode_remboursement

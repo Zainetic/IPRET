@@ -10,7 +10,8 @@ models:
           - unique
           - not_null
           - accepted_values:
-              values: ['TP001', 'TP002', 'TP003']
+              arguments:
+                values: ['TP001', 'TP002', 'TP003']
       - name: lb_type_pret
         description: "Cleaned loan type label."
         tests:
@@ -28,7 +29,8 @@ models:
         description: "Reason for rejection."
         tests:
           - accepted_values:
-              values: ['missing_type_pret_code', 'missing_type_pret_label', 'duplicate_key']
+              arguments:
+                values: ['missing_type_pret_code', 'missing_type_pret_label', 'duplicate_key']
 
   - name: stg_statut_pret
     description: "Cleaned and deduplicated loan statuses from Bronze."
@@ -39,7 +41,8 @@ models:
           - unique
           - not_null
           - accepted_values:
-              values: ['SP001', 'SP002', 'SP003']
+              arguments:
+                values: ['SP001', 'SP002', 'SP003']
       - name: lb_statut_pret
         description: "Cleaned loan status label."
         tests:
@@ -54,7 +57,8 @@ models:
           - unique
           - not_null
           - accepted_values:
-              values: ['TE001', 'TE002', 'TE003', 'TE004', 'TE005']
+              arguments:
+                values: ['TE001', 'TE002', 'TE003', 'TE004', 'TE005']
       - name: lb_type_emprunteur
         description: "Cleaned borrower type label."
         tests:
@@ -69,7 +73,8 @@ models:
           - unique
           - not_null
           - accepted_values:
-              values: ['SE001', 'SE002', 'SE003', 'SE004']
+              arguments:
+                values: ['SE001', 'SE002', 'SE003', 'SE004']
       - name: lb_statut_emprunteur
         description: "Cleaned borrower status label."
         tests:
@@ -84,7 +89,8 @@ models:
           - unique
           - not_null
           - accepted_values:
-              values: ['MR001', 'MR002', 'MR003', 'MR004']
+              arguments:
+                values: ['MR001', 'MR002', 'MR003', 'MR004']
       - name: lb_mode_remboursement
         description: "Cleaned repayment method label."
         tests:
@@ -99,7 +105,8 @@ models:
           - unique
           - not_null
           - accepted_values:
-              values: ['PR001', 'PR002', 'PR003', 'PR004']
+              arguments:
+                values: ['PR001', 'PR002', 'PR003', 'PR004']
       - name: lb_periodicite_remboursement
         description: "Cleaned repayment frequency label."
         tests:
@@ -136,15 +143,17 @@ models:
         tests:
           - not_null
           - relationships:
-              to: ref('stg_type_emprunteur')
-              field: cd_type_emprunteur
+              arguments:
+                to: ref('stg_type_emprunteur')
+                field: cd_type_emprunteur
       - name: cd_statut_emprunteur
         description: "Foreign key to borrower status."
         tests:
           - not_null
           - relationships:
-              to: ref('stg_statut_emprunteur')
-              field: cd_statut_emprunteur
+              arguments:
+                to: ref('stg_statut_emprunteur')
+                field: cd_statut_emprunteur
 
   - name: stg_emprunteur_rejected
     description: "Borrowers rejected during staging cleanup (e.g., missing postal code)."
@@ -172,8 +181,9 @@ models:
         tests:
           - not_null
           - relationships:
-              to: ref('stg_emprunteur')
-              field: id_emprunteur
+              arguments:
+                to: ref('stg_emprunteur')
+                field: id_emprunteur
               config:
                 severity: warn
       - name: cd_type_pret
@@ -181,22 +191,25 @@ models:
         tests:
           - not_null
           - relationships:
-              to: ref('stg_type_pret')
-              field: cd_type_pret
+              arguments:
+                to: ref('stg_type_pret')
+                field: cd_type_pret
       - name: cd_statut_pret
         description: "Foreign key to loan status."
         tests:
           - not_null
           - relationships:
-              to: ref('stg_statut_pret')
-              field: cd_statut_pret
+              arguments:
+                to: ref('stg_statut_pret')
+                field: cd_statut_pret
       - name: cd_periodicite_remboursement
         description: "Foreign key to repayment periodicity."
         tests:
           - not_null
           - relationships:
-              to: ref('stg_periodicite_remboursement')
-              field: cd_periodicite_remboursement
+              arguments:
+                to: ref('stg_periodicite_remboursement')
+                field: cd_periodicite_remboursement
 
   - name: stg_pret_rejected
     description: "Rejected loan records (exact duplicates or invalid fields)."
@@ -220,12 +233,14 @@ models:
         tests:
           - not_null
           - relationships:
-              to: ref('stg_pret')
-              field: id_pret
+              arguments:
+                to: ref('stg_pret')
+                field: id_pret
       - name: cd_mode_remboursement
         description: "Foreign key to repayment method."
         tests:
           - not_null
           - relationships:
-              to: ref('stg_mode_remboursement')
-              field: cd_mode_remboursement
+              arguments:
+                to: ref('stg_mode_remboursement')
+                field: cd_mode_remboursement

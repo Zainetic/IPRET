@@ -31,7 +31,8 @@ models:
         description: "SCD Type 2 active version indicator."
         tests:
           - accepted_values:
-              values: [0, 1]
+              arguments:
+                values: [0, 1]
 
   - name: gold_dim_pret
     description: "Gold denormalized loan dimension combining loan attributes, type, status, and repayment frequency."
@@ -68,22 +69,25 @@ models:
         tests:
           - not_null
           - relationships:
-              to: ref('gold_dim_calendar')
-              field: id_dim_calendar
+              arguments:
+                to: ref('gold_dim_calendar')
+                field: id_dim_calendar
       - name: id_dim_emprunteur
         description: "Foreign key to Gold dim_emprunteur."
         tests:
           - not_null
           - relationships:
-              to: ref('gold_dim_emprunteur')
-              field: id_dim_emprunteur
+              arguments:
+                to: ref('gold_dim_emprunteur')
+                field: id_dim_emprunteur
       - name: id_dim_pret
         description: "Foreign key to Gold dim_pret."
         tests:
           - not_null
           - relationships:
-              to: ref('gold_dim_pret')
-              field: id_dim_pret
+              arguments:
+                to: ref('gold_dim_pret')
+                field: id_dim_pret
 
   - name: gold_fact_remboursement
     description: "Gold repayment fact table ready for Power BI reporting."
@@ -98,26 +102,30 @@ models:
         tests:
           - not_null
           - relationships:
-              to: ref('gold_dim_calendar')
-              field: id_dim_calendar
+              arguments:
+                to: ref('gold_dim_calendar')
+                field: id_dim_calendar
       - name: id_dim_emprunteur
         description: "Foreign key to Gold dim_emprunteur."
         tests:
           - not_null
           - relationships:
-              to: ref('gold_dim_emprunteur')
-              field: id_dim_emprunteur
+              arguments:
+                to: ref('gold_dim_emprunteur')
+                field: id_dim_emprunteur
       - name: id_dim_pret
         description: "Foreign key to Gold dim_pret."
         tests:
           - not_null
           - relationships:
-              to: ref('gold_dim_pret')
-              field: id_dim_pret
+              arguments:
+                to: ref('gold_dim_pret')
+                field: id_dim_pret
       - name: id_dim_mode_remboursement
         description: "Foreign key to Gold dim_mode_remboursement."
         tests:
           - not_null
           - relationships:
-              to: ref('gold_dim_mode_remboursement')
-              field: id_dim_mode_remboursement
+              arguments:
+                to: ref('gold_dim_mode_remboursement')
+                field: id_dim_mode_remboursement
