@@ -1,0 +1,231 @@
+version: 2
+
+models:
+  - name: stg_type_pret
+    description: "Cleaned and deduplicated loan types from Bronze."
+    columns:
+      - name: cd_type_pret
+        description: "Business key for loan type."
+        tests:
+          - unique
+          - not_null
+          - accepted_values:
+              values: ['TP001', 'TP002', 'TP003']
+      - name: lb_type_pret
+        description: "Cleaned loan type label."
+        tests:
+          - not_null
+
+  - name: stg_type_pret_rejected
+    description: "Rejected loan type rows stored incrementally to preserve rejection history."
+    columns:
+      - name: rejection_id
+        description: "Surrogate key generated via dbt_utils.generate_surrogate_key."
+        tests:
+          - unique
+          - not_null
+      - name: rejected_reason
+        description: "Reason for rejection."
+        tests:
+          - accepted_values:
+              values: ['missing_type_pret_code', 'missing_type_pret_label', 'duplicate_key']
+
+  - name: stg_statut_pret
+    description: "Cleaned and deduplicated loan statuses from Bronze."
+    columns:
+      - name: cd_statut_pret
+        description: "Business key for loan status."
+        tests:
+          - unique
+          - not_null
+          - accepted_values:
+              values: ['SP001', 'SP002', 'SP003']
+      - name: lb_statut_pret
+        description: "Cleaned loan status label."
+        tests:
+          - not_null
+
+  - name: stg_type_emprunteur
+    description: "Cleaned and deduplicated borrower types from Bronze."
+    columns:
+      - name: cd_type_emprunteur
+        description: "Business key for borrower type."
+        tests:
+          - unique
+          - not_null
+          - accepted_values:
+              values: ['TE001', 'TE002', 'TE003', 'TE004', 'TE005']
+      - name: lb_type_emprunteur
+        description: "Cleaned borrower type label."
+        tests:
+          - not_null
+
+  - name: stg_statut_emprunteur
+    description: "Cleaned and deduplicated borrower statuses from Bronze."
+    columns:
+      - name: cd_statut_emprunteur
+        description: "Business key for borrower status."
+        tests:
+          - unique
+          - not_null
+          - accepted_values:
+              values: ['SE001', 'SE002', 'SE003', 'SE004']
+      - name: lb_statut_emprunteur
+        description: "Cleaned borrower status label."
+        tests:
+          - not_null
+
+  - name: stg_mode_remboursement
+    description: "Cleaned and deduplicated repayment methods from Bronze."
+    columns:
+      - name: cd_mode_remboursement
+        description: "Business key for repayment method."
+        tests:
+          - unique
+          - not_null
+          - accepted_values:
+              values: ['MR001', 'MR002', 'MR003', 'MR004']
+      - name: lb_mode_remboursement
+        description: "Cleaned repayment method label."
+        tests:
+          - not_null
+
+  - name: stg_periodicite_remboursement
+    description: "Cleaned and deduplicated repayment frequencies from Bronze."
+    columns:
+      - name: cd_periodicite_remboursement
+        description: "Business key for repayment frequency."
+        tests:
+          - unique
+          - not_null
+          - accepted_values:
+              values: ['PR001', 'PR002', 'PR003', 'PR004']
+      - name: lb_periodicite_remboursement
+        description: "Cleaned repayment frequency label."
+        tests:
+          - not_null
+
+  - name: stg_file_zone_geographique
+    description: "Cleaned and deduplicated French geographic reference data from the dbt seed."
+    columns:
+      - name: code_commune_postal
+        description: "5-character INSEE commune code."
+        tests:
+          - not_null
+      - name: code_postal
+        description: "5-character French postal code."
+        tests:
+          - not_null
+
+  - name: stg_emprunteur
+    description: "Cleaned and deduplicated borrower records from Bronze."
+    columns:
+      - name: id_emprunteur
+        description: "Unique borrower identifier."
+        tests:
+          - unique
+          - not_null
+      - name: lb_email_emprunteur
+        description: "Borrower email address (nullable when source contained placeholders)."
+        tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: cd_type_emprunteur
+        description: "Foreign key to borrower type."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_type_emprunteur')
+              field: cd_type_emprunteur
+      - name: cd_statut_emprunteur
+        description: "Foreign key to borrower status."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_statut_emprunteur')
+              field: cd_statut_emprunteur
+
+  - name: stg_emprunteur_rejected
+    description: "Borrowers rejected during staging cleanup (e.g., missing postal code)."
+    columns:
+      - name: rejection_id
+        description: "Surrogate key identifying the rejected row."
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_pret
+    description: >
+      Cleaned and deduplicated loan records from Bronze.
+      Note: the relationship test on id_emprunteur is set to 'warn' because loans tied
+      to borrowers with missing postal codes are expected at this stage and are filtered
+      and tracked in Silver (fact_pret_rejected).
+    columns:
+      - name: id_pret
+        description: "Unique loan identifier."
+        tests:
+          - unique
+          - not_null
+      - name: id_emprunteur
+        description: "Foreign key to borrower."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_emprunteur')
+              field: id_emprunteur
+              config:
+                severity: warn
+      - name: cd_type_pret
+        description: "Foreign key to loan type."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_type_pret')
+              field: cd_type_pret
+      - name: cd_statut_pret
+        description: "Foreign key to loan status."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_statut_pret')
+              field: cd_statut_pret
+      - name: cd_periodicite_remboursement
+        description: "Foreign key to repayment periodicity."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_periodicite_remboursement')
+              field: cd_periodicite_remboursement
+
+  - name: stg_pret_rejected
+    description: "Rejected loan records (exact duplicates or invalid fields)."
+    columns:
+      - name: rejection_id
+        description: "Surrogate key identifying the rejected loan row."
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_remboursement
+    description: "Cleaned and deduplicated repayment transactions from Bronze."
+    columns:
+      - name: id_remboursement
+        description: "Unique repayment identifier."
+        tests:
+          - unique
+          - not_null
+      - name: id_pret
+        description: "Foreign key to loan."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_pret')
+              field: id_pret
+      - name: cd_mode_remboursement
+        description: "Foreign key to repayment method."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_mode_remboursement')
+              field: cd_mode_remboursement

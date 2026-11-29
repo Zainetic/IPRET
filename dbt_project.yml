@@ -1,0 +1,41 @@
+name: 'ipret'
+version: '1.0.0'
+config-version: 2
+
+profile: 'ipret'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  ipret:
+    staging:
+      +materialized: view
+    silver:
+      +materialized: table
+      +schema: silver
+    gold:
+      +materialized: table
+      +schema: gold
+
+seeds:
+  ipret:
+    file_zone_geographique:
+      +delimiter: "|"
+      +column_types:
+        code_commune_postal: varchar(50)
+        nom_commune_postal: varchar(100)
+        code_postal: varchar(50)
+        nom_commune_complet: varchar(100)
+        code_departement: varchar(50)
+        nom_departement: varchar(100)
+        code_region: varchar(50)
+        nom_region: varchar(100)

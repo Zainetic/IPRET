@@ -1,0 +1,26 @@
+version: 2
+
+sources:
+  - name: bronze
+    database: ipret
+    schema: bronze
+    description: "Raw loan management tables ingested from Google Drive CSVs into Snowflake via Talend."
+    tables:
+      - name: type_pret
+        description: "Raw loan type reference table (student, mortgage, auto)."
+      - name: statut_pret
+        description: "Raw loan status reference table (active, paid off, defaulted)."
+      - name: type_emprunteur
+        description: "Raw borrower profile reference table."
+      - name: statut_emprunteur
+        description: "Raw borrower status reference table."
+      - name: mode_remboursement
+        description: "Raw repayment method reference table."
+      - name: periodicite_remboursement
+        description: "Raw repayment frequency reference table."
+      - name: emprunteur
+        description: "Raw borrower records (200,000 rows)."
+      - name: pret
+        description: "Raw loan origination records (502,000 rows including duplicates)."
+      - name: remboursement
+        description: "Raw loan repayment transactions (750,500 rows)."

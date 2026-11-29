@@ -1,0 +1,221 @@
+version: 2
+
+models:
+  - name: dim_country
+    description: "Country sub-dimension (France)."
+    columns:
+      - name: id_dim_country
+        description: "Technical primary key."
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_region
+    description: "French administrative regions sub-dimension."
+    columns:
+      - name: id_dim_region
+        description: "Technical primary key."
+        tests:
+          - unique
+          - not_null
+      - name: id_dim_country
+        description: "Foreign key to dim_country."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_country')
+              field: id_dim_country
+
+  - name: dim_department
+    description: "French departments sub-dimension."
+    columns:
+      - name: id_dim_department
+        description: "Technical primary key."
+        tests:
+          - unique
+          - not_null
+      - name: id_dim_region
+        description: "Foreign key to dim_region."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_region')
+              field: id_dim_region
+
+  - name: dim_postal_code
+    description: "Deduplicated French postal codes sub-dimension."
+    columns:
+      - name: id_dim_postal_code
+        description: "Technical primary key."
+        tests:
+          - unique
+          - not_null
+      - name: cd_postal
+        description: "Unique 5-digit postal code."
+        tests:
+          - unique
+          - not_null
+      - name: id_dim_department
+        description: "Foreign key to dim_department."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_department')
+              field: id_dim_department
+
+  - name: dim_calendar
+    description: "Calendar dimension generated from 2015-01-01 to 2026-12-31."
+    columns:
+      - name: id_dim_calendar
+        description: "Integer date surrogate key (YYYYMMDD)."
+        tests:
+          - unique
+          - not_null
+      - name: dt_calendar
+        description: "Calendar date."
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_emprunteur
+    description: "SCD Type 2 historized borrower dimension built from snap_emprunteur."
+    columns:
+      - name: id_dim_emprunteur
+        description: "Technical surrogate key per borrower version."
+        tests:
+          - unique
+          - not_null
+      - name: is_current_version
+        description: "Flag indicating active version (1 = current, 0 = historical)."
+        tests:
+          - not_null
+          - accepted_values:
+              values: [0, 1]
+      - name: id_dim_postal_code
+        description: "Foreign key to dim_postal_code."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_postal_code')
+              field: id_dim_postal_code
+      - name: id_dim_type_emprunteur
+        description: "Foreign key to dim_type_emprunteur."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_type_emprunteur')
+              field: id_dim_type_emprunteur
+      - name: id_dim_statut_emprunteur
+        description: "Foreign key to dim_statut_emprunteur."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_statut_emprunteur')
+              field: id_dim_statut_emprunteur
+
+  - name: dim_pret
+    description: "SCD Type 2 historized loan dimension built from snap_pret."
+    columns:
+      - name: id_dim_pret
+        description: "Technical surrogate key per loan version."
+        tests:
+          - unique
+          - not_null
+      - name: is_current_version
+        description: "Flag indicating active version (1 = current, 0 = historical)."
+        tests:
+          - not_null
+          - accepted_values:
+              values: [0, 1]
+      - name: id_dim_type_pret
+        description: "Foreign key to dim_type_pret."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_type_pret')
+              field: id_dim_type_pret
+      - name: id_dim_statut_pret
+        description: "Foreign key to dim_statut_pret."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_statut_pret')
+              field: id_dim_statut_pret
+      - name: id_dim_periodicite_remboursement
+        description: "Foreign key to dim_periodicite_remboursement."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_periodicite_remboursement')
+              field: id_dim_periodicite_remboursement
+
+  - name: fact_pret
+    description: "Silver loan origination fact table linked to calendar, borrower, and loan dimensions."
+    columns:
+      - name: id_pret
+        description: "Unique loan business key."
+        tests:
+          - unique
+          - not_null
+      - name: id_dim_calendar
+        description: "Foreign key to dim_calendar."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_calendar')
+              field: id_dim_calendar
+      - name: id_dim_emprunteur
+        description: "Foreign key to dim_emprunteur."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_emprunteur')
+              field: id_dim_emprunteur
+      - name: id_dim_pret
+        description: "Foreign key to dim_pret."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_pret')
+              field: id_dim_pret
+      - name: mt_pret
+        description: "Principal loan amount in EUR."
+        tests:
+          - not_null
+
+  - name: fact_remboursement
+    description: "Silver loan repayment fact table tracking total, principal, and interest payments."
+    columns:
+      - name: id_remboursement
+        description: "Unique repayment transaction identifier."
+        tests:
+          - unique
+          - not_null
+      - name: id_dim_calendar
+        description: "Foreign key to dim_calendar."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_calendar')
+              field: id_dim_calendar
+      - name: id_dim_emprunteur
+        description: "Foreign key to dim_emprunteur."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_emprunteur')
+              field: id_dim_emprunteur
+      - name: id_dim_pret
+        description: "Foreign key to dim_pret."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_pret')
+              field: id_dim_pret
+      - name: id_dim_mode_remboursement
+        description: "Foreign key to dim_mode_remboursement."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_mode_remboursement')
+              field: id_dim_mode_remboursement
