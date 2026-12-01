@@ -60,7 +60,7 @@ ipret/
 ├── assets/
 │   ├── powerBI_dashboard.png        # Final Power BI executive dashboard screenshot
 │   ├── powerBI_star_schema.png      # Power BI Star Schema semantic model view
-│   └── dbt_lineage_graph.jpg        # End-to-end dbt Docs lineage DAG
+│   └── dbt_lineage_graph.png        # End-to-end dbt Docs lineage DAG
 ├── dbt_project.yml                  # Project configuration, schema routing, and seed delimiter/types
 ├── packages.yml                     # dbt-labs/dbt_utils dependency (surrogate keys for rejections)
 ├── macros/
@@ -144,7 +144,7 @@ Denormalized **Star Schema** tables materialized with clean BI names via `{{ con
 
 ## Data Lineage & Quality Testing
 
-![dbt Lineage Graph](assets/dbt_lineage_graph.jpg)
+![dbt Lineage Graph](assets/dbt_lineage_graph.png)
 
 Each layer contains a dedicated `schema.yml` documenting models, columns, and all four generic dbt tests (`unique`, `not_null`, `accepted_values`, `relationships`), written using the modern `arguments:` YAML syntax compatible with both **dbt Core 1.10+** and **dbt Fusion**.
 
