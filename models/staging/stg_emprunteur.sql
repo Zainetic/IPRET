@@ -14,6 +14,5 @@ where rn = 1
   and lb_nom_emprunteur is not null
   and lb_prenom_emprunteur is not null
   and dt_naissance_emprunteur is not null
-  and cd_postal_emprunteur is not null
   and cd_type_emprunteur is not null
   and cd_statut_emprunteur is not null

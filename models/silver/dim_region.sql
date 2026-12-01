@@ -23,3 +23,9 @@ select
     1 as id_dim_country
 from deduplicated_region
 where rn = 1
+UNION ALL
+SELECT
+    -1              AS id_dim_region,
+    '-1'            AS cd_region,
+    'Non renseigné' AS region_name,
+    -1              AS id_dim_country

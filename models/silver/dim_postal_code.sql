@@ -19,3 +19,9 @@ from deduplicated_postal_code zg
 inner join {{ ref('dim_department') }} d
     on zg.code_departement = d.cd_department
 where zg.rn = 1
+UNION ALL
+SELECT
+    -1              AS id_dim_postal_code,
+    '00000'         AS cd_postal,
+    'Non renseigné' AS postal_commune,
+    -1              AS id_dim_department

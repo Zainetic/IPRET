@@ -29,7 +29,6 @@ select
         when id_emprunteur is null then 'missing_emprunteur_id'
         when lb_nom_emprunteur is null or lb_prenom_emprunteur is null then 'missing_emprunteur_name'
         when dt_naissance_emprunteur is null then 'invalid_or_missing_birth_date'
-        when cd_postal_emprunteur is null then 'missing_postal_code'
         when cd_type_emprunteur is null then 'missing_type_emprunteur'
         when cd_statut_emprunteur is null then 'missing_statut_emprunteur'
         when rn > 1 then 'duplicate_key'
@@ -39,7 +38,6 @@ where id_emprunteur is null
    or lb_nom_emprunteur is null
    or lb_prenom_emprunteur is null
    or dt_naissance_emprunteur is null
-   or cd_postal_emprunteur is null
    or cd_type_emprunteur is null
    or cd_statut_emprunteur is null
    or rn > 1

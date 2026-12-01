@@ -27,3 +27,9 @@ from deduplicated_department d
 inner join {{ ref('dim_region') }} r
     on d.code_region = r.cd_region
 where d.rn = 1
+UNION ALL
+SELECT
+    -1              AS id_dim_department,
+    '-1'            AS cd_department,
+    'Non renseigné' AS name_department,
+    -1              AS id_dim_region

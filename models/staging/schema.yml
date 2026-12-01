@@ -154,6 +154,12 @@ models:
               arguments:
                 to: ref('stg_statut_emprunteur')
                 field: cd_statut_emprunteur
+      - name: cd_postal_emprunteur
+        description: "5-digit borrower postal code (nullable; mapped to the -1 'Non renseigné' sentinel in Silver)."
+        tests:
+          - not_null:
+              config:
+                severity: warn
 
   - name: stg_emprunteur_rejected
     description: "Borrowers rejected during staging cleanup (e.g., missing postal code)."
@@ -184,8 +190,6 @@ models:
               arguments:
                 to: ref('stg_emprunteur')
                 field: id_emprunteur
-              config:
-                severity: warn
       - name: cd_type_pret
         description: "Foreign key to loan type."
         tests:
